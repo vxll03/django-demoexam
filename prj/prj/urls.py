@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from demoekz.views import list
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('list/', list, name='list'), # сделали url для нашего html файла
 ]

@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="icon" href="{% static 'logo.ico' %}">
+</head>
+<body>
+    <header>
+        <img src="{% static 'logo.png' %}">
+        <h1>Список партнеров</h1>
+    </header>
+    {% for partner in partners %}
+        <div class="container">
+            <div>{{partner.partner.type}} | {{partner.partner.name}}</div>
+            <div>{{partner.partner.address}}</div>
+            <div>{{partner.partner.phone}}</div>
+            <div>Рейтинг: {{partner.partner.rating}}</div>
+            <div class="right">{{partner.price}}</div>
+        </div>
+    {% endfor %} 
+    <!-- по идее должно сработать, здесь мы просто итерируемся по списку, который передали ранее -->
+</body>
+</html>
