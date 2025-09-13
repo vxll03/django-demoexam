@@ -28,6 +28,12 @@ body {
     right: 70px;
 }
 
+.bottom-right {
+    position: absolute;
+    bottom: 15px;
+    right: 70px;
+}
+
 header {
     width: 90%;
     height: 10vh;
@@ -39,4 +45,42 @@ header {
 
 img {
     height: 8vh;
+}
+
+.button {
+    background: #0C4882;
+    border-radius: 10px;
+    border: 1px solid black;
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+}
+
+ul {
+    display: none;
+}
+
+input {
+    padding: 2px;
+    width: auto;
+    background: #BBDCFA;
+    border-radius: 5px;
+    border: 2px solid #0C4882;
+}
+
+select {
+    padding: 2px;
+    width: auto;
+    background: #BBDCFA;
+    border-radius: 5px;
+    border: 2px solid #0C4882;
+}
+
+.footer{
+    margin-top: 10px;
+    text-align: center;
+}
+
+.footer .button {
+    width: 150px;
 }

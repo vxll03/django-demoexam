@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="icon" href="{% static 'logo.ico' %}">
+</head>
+<body>
+    <header>
+        <img src="{% static 'logo.png' %}">
+        <h1>Создание заявки партенра</h1>
+        <!-- Ссылка опять же по названию идет -->
+        <a class="button" href="{% url 'list' %}">На главную</a> 
+    </header>
+    <form method="post">
+        {% csrf_token %}
+    
+        <fieldset>
+            <legend>Создание партнера</legend>
+            {{partner_form.as_p}}
+        </fieldset>
+
+        <div class="footer">
+            <button class="button" type="submit">Создать</button>
+        </div>
+    </form>
+</body>
+</html>

@@ -12,6 +12,8 @@
     <header>
         <img src="{% static 'logo.png' %}">
         <h1>Список партнеров</h1>
+        <!-- Ссылка опять же по названию идет -->
+        <a class="button" href="{% url 'create' %}">Создать заявку</a> 
     </header>
     {% for partner in partners %}
         <div class="container">
@@ -20,8 +22,12 @@
             <div>{{partner.partner.phone}}</div>
             <div>Рейтинг: {{partner.partner.rating}}</div>
             <div class="right">{{partner.price}}</div>
+            <div class="bottom-right">
+                <a href="{% url 'update' pk=partner.partner.id %}" class="button">Обновить заявку</a>
+            </div>
         </div>
     {% endfor %} 
     <!-- по идее должно сработать, здесь мы просто итерируемся по списку, который передали ранее -->
+        
 </body>
 </html>

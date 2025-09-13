@@ -16,9 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from demoekz.views import list
+from demoekz.views import create, list, update
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('list/', list, name='list'), # сделали url для нашего html файла
+    path('create/', create, name='create'),
+    path('update/<int:pk>/', update, name='update') # здесь будем указывать наш айди заявки
 ]

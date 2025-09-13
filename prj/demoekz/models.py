@@ -15,12 +15,15 @@ class Product(models.Model):
     articul = models.CharField(max_length=20)
     min_price = models.DecimalField(max_digits=10, decimal_places=2)
 
+    def __str__(self) -> str:
+        return self.name
+
 
 class Partner(models.Model):
     class PartnerType(models.TextChoices):
-        ЗАО = 'ЗАО'
-        ООО = 'ООО'
-        ПАО = 'ПАО'
+        ЗАО = 'ЗАО', 'ЗАО'
+        ООО = 'ООО', 'ООО'
+        ПАО = 'ПАО', 'ПАО'
 
     type = models.CharField(max_length=10, choices=PartnerType.choices, default=PartnerType.ООО) # тут задали перечисление (типо ограничение)
     name = models.CharField(max_length=200)
@@ -28,8 +31,11 @@ class Partner(models.Model):
     email = models.EmailField()
     phone = models.CharField(max_length=100)
     address = models.CharField(max_length=400)
-    inn = models.CharField(max_length=100)
+    inn = models.CharField(max_length=100, blank=True, null=True) # даст не заполнять поле (оставить пустым)
     rating = models.IntegerField() # int из SQL
+
+    def __str__(self) -> str:
+        return self.name
 
 
 
