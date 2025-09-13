@@ -13,7 +13,10 @@
         <img src="{% static 'logo.png' %}">
         <h1>Список партнеров</h1>
         <!-- Ссылка опять же по названию идет -->
-        <a class="button" href="{% url 'create' %}">Создать заявку</a> 
+        <div class="btns">
+            <a class="button" href="{% url 'products' %}">Посмотреть продукты</a> 
+            <a class="button" href="{% url 'create' %}">Создать заявку</a> 
+        </div>
     </header>
     {% for partner in partners %}
         <div class="container">
@@ -28,6 +31,12 @@
         </div>
     {% endfor %} 
     <!-- по идее должно сработать, здесь мы просто итерируемся по списку, который передали ранее -->
-        
+    <script>
+        // Вот кстати как выглядит скрипт на пустоту проверяющий
+        // красным светит линтер так как не понимает синтаксиса джанги
+        {% if partners|length == 0 %}
+        alert('Пусто тут')
+        {% endif %}
+    </script>
 </body>
 </html>

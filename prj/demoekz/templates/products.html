@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="icon" href="{% static 'logo.ico' %}">
+</head>
+<body>
+    <header>
+        <img src="{% static 'logo.png' %}">
+        <h1>Список продукции</h1>
+        <div class="btns">
+            <a class="button" href="{% url 'list' %}">Вернуться назад</a> 
+        </div>
+    </header>
+    {% for product in products %}
+        <div class="container" style="height: auto">
+            <div>{{product.type.type}} | {{product.name}}</div>
+            <div>Артикул: {{product.articul}}</div>
+            <div class="right">Минимальная цена: {{product.min_price}}</div>
+        </div>
+    {% endfor %} 
+    <script>
+        // Оставим это
+        {% if products|length == 0 %}
+        alert('Пусто тут')
+        {% endif %}
+    </script>
+</body>
+</html>

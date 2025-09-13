@@ -45,3 +45,9 @@ def update(request, pk=None): # здесь нам нужно будет перв
         partner_form = PartnerForm(instance=partner.first(), prefix='partner')
 
     return render(request, 'update.html', {'partner_form': partner_form})
+
+
+def products(request):
+    products = Product.objects.all() # похоже на 2 модуль, но легче гораздо
+    
+    return render(request, 'products.html', {'products': products})
